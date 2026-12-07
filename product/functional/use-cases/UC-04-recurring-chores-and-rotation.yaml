@@ -1,0 +1,19 @@
+id: UC-04
+title: "Recurring chores that rotate"
+statement: "As a member, I can set a chore to repeat and rotate between us, so that assignments appear on their own and the work evens out."
+status: planned
+milestone: M2
+roles:
+  - member
+traceability:
+  screens:
+    - chore-editor
+  entities:
+    - RecurrenceRule
+    - Assignment
+    - Timer
+  workflows:
+    - generate-assignments
+    - rotate-assignee
+    - timer-tick
+notes: "Flow F-02. Timers are data so tests can move the clock. discovery: S-1, S-2."

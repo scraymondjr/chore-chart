@@ -1,0 +1,19 @@
+id: UC-03
+title: "See this week and mark chores done"
+statement: "As a member, I can see what is due this week and mark a chore done, so that we both see what is finished and the split looks fair."
+status: planned
+milestone: M1
+roles:
+  - member
+traceability:
+  screens:
+    - week-board
+  entities:
+    - Assignment
+    - Completion
+  workflows:
+    - complete-assignment
+  policies:
+    - roles-and-permissions
+    - audit-everything
+notes: "Flow F-02. discovery: S-1, S-3, S-4; assumptions A-1, A-2."

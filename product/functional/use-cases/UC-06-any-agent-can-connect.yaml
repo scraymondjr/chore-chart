@@ -1,0 +1,24 @@
+id: UC-06
+title: "Any agent can discover and connect to the chart"
+statement: "As a member, I can connect my own AI assistant to the chart through open standards, so that it can read and help with our chores with no custom integration."
+status: planned
+milestone: M3
+roles:
+  - member
+  - agent
+traceability:
+  tools:
+    - chart_list_chores
+    - chart_list_assignments
+  screens:
+    - oauth-consent
+  entities:
+    - AgentPrincipal
+  workflows:
+    - authorize-agent-call
+    - conformance-check
+  policies:
+    - agent-ready-conformance
+    - standards-first
+    - agent-scoped-by-grant
+notes: "Surfaces: mcp-server, openapi-api, a2a-agent-card, agent-docs (see interface.md). Checklist mapping in agent-ready.md. Flow F-03. discovery: A-4, S-5."

@@ -1,0 +1,20 @@
+id: UC-05
+title: "Reminders and overdue escalation without nagging"
+statement: "As a member, I get a reminder before something is due and one notice if it goes overdue, so that nobody has to remind the other person."
+status: planned
+milestone: M2
+roles:
+  - member
+traceability:
+  channels:
+    - reminder-channel
+  entities:
+    - Timer
+    - Notification
+    - Assignment
+  workflows:
+    - send-reminder
+    - escalate-overdue
+  policies:
+    - nag-budget
+notes: "Flow F-02. discovery: S-2; assumption A-3."

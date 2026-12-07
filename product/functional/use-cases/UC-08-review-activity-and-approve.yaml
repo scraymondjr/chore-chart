@@ -1,0 +1,22 @@
+id: UC-08
+title: "See what agents did and approve what they ask for"
+statement: "As a member, I can see everything an agent did and approve or deny what it asks for, so that I stay in control without watching it."
+status: planned
+milestone: M3
+roles:
+  - member
+traceability:
+  screens:
+    - activity-and-approvals
+  tools:
+    - chart_get_activity
+  entities:
+    - AuditEntry
+    - ApprovalRequest
+    - Notification
+  workflows:
+    - request-approval
+  policies:
+    - audit-everything
+    - approval-for-others-assignments
+notes: "Flows F-03 and F-04. discovery: guardrail 'zero agent writes outside a grant'."

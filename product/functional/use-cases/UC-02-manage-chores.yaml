@@ -1,0 +1,16 @@
+id: UC-02
+title: "Add, edit and archive chores"
+statement: "As a member, I can add a chore with an effort size, assign it, edit it, and archive it, so that the chart matches the housework we actually have."
+status: planned
+milestone: M1
+roles:
+  - member
+traceability:
+  screens:
+    - chore-editor
+  entities:
+    - Chore
+    - Assignment
+  policies:
+    - roles-and-permissions
+notes: "Flow F-01. In M1 an assignment is made by hand; recurrence comes in UC-04. discovery: brief job."

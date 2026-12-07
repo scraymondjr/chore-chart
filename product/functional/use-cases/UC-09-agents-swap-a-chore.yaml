@@ -1,0 +1,30 @@
+id: UC-09
+title: "My agent and my partner's agent swap a chore"
+statement: "As a member, I get a chore swap arranged between my agent and my partner's agent within each of our limits, and I confirm it, so that trading a chore takes one tap instead of a conversation."
+status: planned
+milestone: M3
+roles:
+  - member
+  - partner
+  - agent
+traceability:
+  screens:
+    - swap-inbox
+    - agent-settings
+  tools:
+    - chart_propose_swap
+    - chart_respond_swap
+  entities:
+    - SwapProposal
+    - Mandate
+    - Assignment
+  workflows:
+    - negotiate-swap
+    - apply-swap
+  policies:
+    - mandate-limits
+    - human-confirms-swaps
+    - private-limits-private
+    - disclose-ai
+    - counterparty-text-is-data
+notes: "Flow F-04. Agent-to-agent over A2A. discovery: assumptions A-5, A-6 (A-6 may end as 'keep as demonstration')."

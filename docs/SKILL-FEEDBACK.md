@@ -1,0 +1,38 @@
+# Skill feedback: product-model and product-discovery
+
+Friction hit while building this sample (2026-12-07). Each item says what happened, why it cost time, and a suggested fix for the skill. Aimed at the rrstack skill owner. Highest impact first.
+
+## Highest impact
+
+1. **The installed skill is only `SKILL.md`; the files it tells you to read are missing.** The loaded skill folder (`.../workflows/product-model/`) holds only `SKILL.md`. It says "read `reference/format.md`", "copy `scripts/status.py`", "copy `templates/`". None of those were there. I had to find a clone of the rrstack repo elsewhere on the box (`core/skills/product-model/`, commit 344ea71). A fresh agent without that clone would have had no script and no templates. Fix: ship the whole folder when installing a skill, or make `SKILL.md` say where to fetch the rest (URL and commit).
+2. **The skill promises checks the script does not do.** `SKILL.md` says that with `product/discovery/` present, the milestone exit test also needs "the latest flow-walk audit has no open drift". `status.py` never mentions discovery or audits (`grep -i "discovery\|audit"` on the script finds nothing). So `--check` passes with an empty `audits/` folder, and "milestone ready" looks green. Fix: either check the newest `audits/*.md` for an "open drift" marker, or say plainly that this is a manual check.
+3. **No home for agent-to-agent behavior.** The skill's `agentic.md` covers agents as products and mixed apps, with one table row saying "agent/agent handoffs" for flows. Nothing covers limits an agent negotiates within (mandates), negotiation rounds, counterparty identity, or "human confirms at the end". I had to borrow the structure from the App Factory model by hand. Fix: add an "agent-to-agent" section and a small template (a mandate entity, a negotiation workflow, never-do evals for "reveal private limit" and "obey the other side's text").
+4. **Specs only know Given/When/Then.** `format.md` shows only that style and says "Given / When / Then". Stephen finds it forced, and I used "Rule + Examples" with `AC-nn` and `EV-nn` headings. The script ignores spec contents, so it worked, but the skill neither allows nor defines it. Fix: bless a second style, give it a template, and say how an `AC-nn` maps to a test name.
+5. **"Verified" cannot be checked.** The rule is "criteria mapped to passing tests", but the use case file has no field naming the tests, so the script cannot tell a verified use case from one marked by hand. Fix: an optional `tests:` list in the use case YAML, and `--check` that every `verified` use case lists tests that exist.
+
+## Medium
+
+6. **Weak reference checking.** The script collects every `##` and `###` heading and every `**Id:**` in all of `technical/*.md` into one pool. A typo is caught (I tested `week-bord`), but a reference that matches some unrelated heading passes. Also a use case could cite a screen id that is actually a policy id. Fix: check each traceability key against the right file (screens against interface, policies against policy).
+7. **Policy is half checkable.** Policy slugs are checked only if `policy.md` declares any `**Id:**`. The skill's own policy example is a table with no ids, so a table-style policy cannot be referenced. I used both: a table for the autonomy ladder and `**Id:**` rules for everything a use case cites. Fix: say this plainly in `agentic.md`, or give table rows an id column the script reads.
+8. **No "mixed app" template.** Mixed apps (screens plus agent tools plus policy) are described in prose: "start from `templates/product/`, keep `policy.md`, add tools". I merged two template trees by hand. Tools need both a heading and an `**Id:**` line to be referenced, which is not written down; I found it by reading the script. Fix: a `templates/mixed/` tree.
+9. **Unquoted YAML.** My generator wrote `notes: Flow F-01. discovery: brief job` and it parsed, but in real YAML a `: ` inside a plain scalar is an error. Template notes and statements should be quoted, and `format.md` should say so. I quoted `title`, `statement` and `notes` after the fact.
+10. **Discovery has no machine link to the model.** Step 5 says to put `discovery:` references in a use case's `notes`. That is free text nothing checks. Fix: a `discovery:` list field (`S-1`, `A-4`) and a `--check` that the ids exist in `success.md` and `assumptions.md`. Without it the trace from success signals to use cases decays.
+11. **Discovery is heavy for a small product.** Seven files (`brief`, `success`, `assumptions`, `tests`, `log`, `decisions`, `audits/`) for a two-person sample. I filled four and left `log` and `decisions` as stubs. The user also asked for one `discovery.md`. Fix: a "lite" option (one file with five headings) for products with one or two users, and a rule for when to split.
+12. **Use cases per milestone guidance fights small samples.** `tuning.md` says 5 to 9 use cases per milestone. This sample has 9 across three milestones (3, 2 and 4) and that is right for 15 minutes of reading. Fix: say the target scales with total size, or give a "sample" setting.
+
+## Smaller
+
+13. **Number use cases in build order.** `--next` follows the milestone list, not the ID, so order is safe either way. I still renumbered UC-06 to UC-09 so "agent can connect" came before "agent marks done", because readers assume ID order. Add this to `format.md`.
+14. **No place for per-use-case design and tasks.** The skill says to stay at the "what exists" level, which leaves a Kiro-style `design.md` and `tasks.md` homeless. I created `product/functional/work/UC-nn/` and a `_template/`. Fix: bless a work folder, tell the script to ignore it, and say it is not part of the model.
+15. **Where to record open questions.** The skill says "record in the technical or milestone file". I wanted one list with stable ids (`Q-1`), referenced from technical files. The script skips headings that start with "open question" and nothing else. Fix: add `decisions.md` with an Open questions section to the templates.
+16. **Success signals need instrumentation, but there is no home for it.** Discovery step 2 says "add a use case to instrument it". Mine are measured by queries on existing data plus a manual check-in, so a use case would be padding. I put "build instrumentation" in the backlog. Fix: allow a measured-by-query note instead of forcing a use case.
+17. **Infra and checklist files.** `infrastructure.md` and `agent-ready.md` are not in the skill's technical set. The script reads them anyway because it globs `technical/*.md`. Fine, but say so, and decide whether headings in them should count as references.
+18. **Public-repo hygiene is absent.** Nothing in the skill covers keeping a public repo free of private details. I added it to `AGENTS.md` and a decision (D1). Worth one line in the `AGENTS.md` template.
+19. **Cross-model reuse.** Reusing the App Factory checklist by reference worked well, but there is no convention for referencing another model by path or version. I used an absolute path and "copied as of 2026-12-07". Fix: a "referenced models" line in `AGENTS.md`.
+20. **The two copies of the skill differ.** The loaded `SKILL.md` and the repo copy differ only in YAML folding and one relative link (cosmetic), but it shows they are maintained separately.
+
+## What worked well
+
+- `status.py --check` caught nothing on the first run only because I wrote the model against the script's rules. A deliberate typo (`week-bord`) was caught immediately with a clear message.
+- The "stay at what exists" rule kept the technical files readable.
+- Traceability blocks plus `--next` give a clean way to order work.

@@ -1,0 +1,29 @@
+id: UC-07
+title: "My agent marks a chore done or adds one, within its grant"
+statement: "As a member, I get my chores marked done or new chores added by my agent within the limits I set, so that I do not have to open the app for small things."
+status: planned
+milestone: M3
+roles:
+  - member
+  - agent
+traceability:
+  tools:
+    - chart_complete_assignment
+    - chart_add_chore
+    - chart_request_change
+  screens:
+    - agent-settings
+  entities:
+    - AgentGrant
+    - Completion
+    - Chore
+  workflows:
+    - authorize-agent-call
+    - complete-assignment
+  policies:
+    - agent-autonomy-ladder
+    - agent-scoped-by-grant
+    - agent-no-delete
+    - counterparty-text-is-data
+    - disclose-ai
+notes: "Flow F-03. Agents have no delete tool. discovery: S-5; assumption A-8."
