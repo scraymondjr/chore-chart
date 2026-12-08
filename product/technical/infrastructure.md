@@ -28,3 +28,7 @@ Logical components only, so the stack can be chosen later. **Proposed.** No vend
 ## Cost
 
 Target $0 a month for two users. Free-tier limits are **unverified** and must be re-checked at the gate. The listkit notes say one of the default stack's free tiers pauses after a week idle; a household that uses the app daily should not hit it, but a scheduled check could keep it awake (open question Q-8).
+
+## Stack gate
+
+Run on 2026-12-07; the result is a **proposed** decision (D18 in `product/decisions.md`, record in `docs/decisions/stack-gate.md`). It is kept out of this file on purpose so the model stays tech-agnostic.

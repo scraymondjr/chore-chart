@@ -30,7 +30,7 @@ Stephen did not answer the open questions, so these were set provisionally on hi
 | D15 | **PROVISIONAL.** License: MIT, copyright Stephen Raymond Jr (`LICENSE`). Answers Q-10. | `LICENSE`, `README.md` |
 | D16 | **PROVISIONAL.** Visibility: the GitHub repo `scraymondjr/chore-chart` was found to be **public** and empty on 2026-12-07. Treat every file as public. | repo settings, `AGENTS.md` hygiene rules |
 | D17 | **PROVISIONAL.** Changing another member's chore (assigning it, reassigning it, editing it, or marking it done) needs that member's agreement, for people and agents alike. There is no admin override. Unassigned chores and one's own chores need no agreement. Answers Q-4 and Q-11. | `policy.md` (roles table, rule `approval-for-others-assignments`), specs UC-02, UC-03, UC-04, UC-05, UC-07, UC-08, `flows.md` |
-| D18 | **PROVISIONAL.** Stack: see "Stack gate" below. | `infrastructure.md`, this file |
+| D18 | **PROVISIONAL.** Stack (run 2026-12-07 with `stack-picker`): Supabase for data, human sign-in, row-level security and the agent OAuth server; Cloudflare Workers with static assets for the web app, MCP, A2A and discovery files. Runner-up: Cloudflare only (Workers, D1, `workers-oauth-provider`). Reason: the database itself enforces household isolation for every read path including agent tokens, and it reuses listkit's proposal. Full record, sources and spike list: `docs/decisions/stack-gate.md`. | `docs/decisions/stack-gate.md`, `infrastructure.md` |
 
 ## Open questions
 
