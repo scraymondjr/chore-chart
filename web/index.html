@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chore Chart</title>
+  <style>
+    body { font: 16px/1.4 system-ui, sans-serif; margin: 0; padding: 1rem; max-width: 32rem; margin-inline: auto; }
+    label { display: block; margin: .75rem 0 .25rem; font-weight: 600; }
+    input[type=text], input[type=email], select { width: 100%; padding: .6rem; font-size: 1rem; box-sizing: border-box; }
+    button { padding: .7rem 1rem; font-size: 1rem; margin-top: 1rem; }
+    .error { color: #b00020; } .muted { color: #555; } code { word-break: break-all; }
+    .chores label { font-weight: 400; display: flex; gap: .5rem; align-items: center; margin: .25rem 0; }
+  </style>
+</head>
+<body>
+  <h1>Chore Chart</h1>
+  <main id="app" aria-live="polite"></main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -63,6 +63,7 @@ create function audit_entries_immutable() returns trigger language plpgsql as $$
 begin raise exception 'audit_entries_are_append_only'; end $$;
 create trigger audit_entries_no_update before update or delete on audit_entries
   for each row execute function audit_entries_immutable();
+revoke all on function audit_entries_immutable() from public, anon, authenticated;
 
 alter table households enable row level security;
 alter table members enable row level security;
@@ -84,7 +85,7 @@ create policy audit_read on audit_entries for select to authenticated using (is_
 
 revoke all on households, members, chores, invites, audit_entries from public, anon, authenticated;
 grant select on households, members, chores, audit_entries to authenticated;
-revoke all on function is_member(uuid) from public;
+revoke all on function is_member(uuid) from public, anon;
 grant execute on function is_member(uuid) to authenticated;
 
 -- ---------------------------------------------------------------------------
@@ -97,7 +98,7 @@ begin
   if uid is null then raise exception 'not_signed_in'; end if;
   return uid;
 end $$;
-revoke all on function require_user() from public;
+revoke all on function require_user() from public, anon, authenticated;
 
 -- Create a household; the caller becomes its admin. Starter chores are optional and only those given are created.
 create function create_household(p_name text, p_time_zone text, p_first_name text, p_starter_chores text[] default '{}')

@@ -1,0 +1,7 @@
+{
+  // Static web app on Workers static assets (Cloudflare recommends Workers over Pages for new projects).
+  // Not deployed yet; deployment needs Stephen's Cloudflare account (docs/SETUP-NEEDED.md).
+  "name": "chore-chart",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "not_found_handling": "single-page-application" }
+}

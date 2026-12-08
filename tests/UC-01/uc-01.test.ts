@@ -156,6 +156,16 @@ describe("UC-01 EV-01: never expose another household", () => {
     });
   });
 
+  it("a signed-out caller cannot run any of the functions or read anything", async () => {
+    const a = await newUser(db);
+    const hid = await createHousehold(db, a);
+    await asUser(db, null, async () => {
+      for (const sql of ["select create_household('X','UTC','X','{}')", "select create_invite('" + hid + "')", "select join_household('x','X')", "select is_member('" + hid + "')", "select require_user()"]) {
+        await expect(db.query(sql)).rejects.toThrow();
+      }
+    });
+  });
+
   it("a signed-out caller sees nothing", async () => {
     const a = await newUser(db);
     await createHousehold(db, a);
