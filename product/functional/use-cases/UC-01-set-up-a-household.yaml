@@ -1,7 +1,7 @@
 id: UC-01
 title: "Set up a household"
 statement: "As a person, I can create a household and invite my partner, so that we share one chart without anyone typing the other's chores in."
-status: planned
+status: done
 milestone: M1
 roles:
   - person
@@ -16,4 +16,4 @@ traceability:
     - create-household
   policies:
     - roles-and-permissions
-notes: "Flow F-01. discovery: brief job; assumption A-7 (setup under 10 minutes)."
+notes: "Flow F-01. discovery: brief job; assumption A-7 (setup under 10 minutes). Built 2026-12-07: database layer and web screen. 19 automated tests pass for every AC and EV except the on-screen wording and the 10-minute cold-setup test T-6, which need a real Supabase project (docs/SETUP-NEEDED.md). Hence done, not verified."
