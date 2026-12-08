@@ -9,16 +9,18 @@ The contract the app, its agents and any coding agent must not violate. Everythi
 | Action | Admin | Member |
 | --- | --- | --- |
 | Create or edit a chore | yes | yes |
-| Assign or reassign a chore to anyone | yes | yes (see note) |
+| Assign a chore to oneself or leave it unassigned | yes | yes |
+| Assign, reassign or change a chore that is another member's | needs that member's agreement | needs that member's agreement |
 | Archive a chore | yes | yes |
-| Mark any assignment done (credit goes to who did it) | yes | yes |
+| Mark one's own assignment done | yes | yes |
+| Mark another member's assignment done (credit goes to who did it) | needs that member's agreement | needs that member's agreement |
 | Invite someone, remove a member | yes | no |
 | Create, edit or revoke an agent grant for their own agent | yes | yes |
 | Edit someone else's agent grant or Mandate | no | no |
 | Activate their own Mandate | yes | yes |
 | Read the audit log | yes | yes |
 
-Note: reassigning an assignment that is already someone else's notifies that person, who can undo it for 24 hours. Open question Q-4 asks whether the other person should have to agree first.
+Note (provisional decision D17): admins have no override. Changing another member's chore always needs that member's agreement, for people and agents alike. The agreement request is an ApprovalRequest addressed to that member. Unassigned chores and one's own chores need no one's agreement.
 
 ## Autonomy ladder for agents
 
@@ -43,9 +45,9 @@ Chore deletion is both: an agent may *ask* for a chore to be archived (A2), and 
 - **Id:** agent-no-delete
 - No tool, endpoint or message lets an agent delete or erase a chore, assignment, completion, grant or audit entry. Archiving needs a human decision.
 
-### Others' assignments need approval
+### Another member's chore needs that member's agreement
 - **Id:** approval-for-others-assignments
-- An agent that wants to change an assignment owned by someone other than its principal's Member creates an ApprovalRequest to the affected Member. Nothing changes until that Member (not the agent) approves.
+- Anyone (a member through the screens, or an agent) who wants to assign, reassign, edit or mark done an assignment that belongs to another member creates an ApprovalRequest addressed to that member. Nothing changes until that member (never an agent, never an admin) agrees. This applies to people and agents alike (provisional decision D17).
 
 ### Audit everything
 - **Id:** audit-everything

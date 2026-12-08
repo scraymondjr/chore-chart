@@ -21,17 +21,28 @@ Every decision here is **proposed**. None is confirmed by Stephen. If Stephen sa
 | D13 | Default reminder rules: at most 2 a day, quiet hours 21:00 to 08:00, one overdue notice two days after due, undo window 24 hours, swap expiry 48 hours, approval expiry 7 days. | Starting values to test against assumption A-3. |
 | D14 | The chart works fully with no agent connected. | The partner may not want agents (see brief open question). |
 
+## Provisional decisions (2026-12-07, easy to revisit)
+
+Stephen did not answer the open questions, so these were set provisionally on his instruction. They are marked **PROVISIONAL**: change them freely, and update the files named.
+
+| ID | Decision | Revisit by editing |
+| --- | --- | --- |
+| D15 | **PROVISIONAL.** License: MIT, copyright Stephen Raymond Jr (`LICENSE`). Answers Q-10. | `LICENSE`, `README.md` |
+| D16 | **PROVISIONAL.** Visibility: the GitHub repo `scraymondjr/chore-chart` was found to be **public** and empty on 2026-12-07. Treat every file as public. | repo settings, `AGENTS.md` hygiene rules |
+| D17 | **PROVISIONAL.** Changing another member's chore (assigning it, reassigning it, editing it, or marking it done) needs that member's agreement, for people and agents alike. There is no admin override. Unassigned chores and one's own chores need no agreement. Answers Q-4 and Q-11. | `policy.md` (roles table, rule `approval-for-others-assignments`), specs UC-02, UC-03, UC-04, UC-05, UC-07, UC-08, `flows.md` |
+| D18 | **PROVISIONAL.** Stack: see "Stack gate" below. | `infrastructure.md`, this file |
+
 ## Open questions
 
 - **Q-1:** Do Stephen and his partner both want to try it? Run test T-1 (two-week shared-note trial) first or alongside M1. Blocks nothing, but a failed T-1 means rethink.
 - **Q-2:** Which day does the week start on, and what time zone rules apply if one of them travels? Proposed: Monday, household time zone.
 - **Q-3:** Points or plain counts? Proposed: points 1 to 5. Is an agreed split other than 50/50 needed (for example by work hours)?
-- **Q-4:** May one member reassign the other's chore without their agreement? Proposed: yes with notice and 24-hour undo for people, approval for agents.
+- ~~Q-4~~ **Provisionally answered by D17:** the other member's agreement is required for people and agents.
 - **Q-5:** Reminder defaults and channel. Is email enough, or is push needed in v1? Are the quiet hours and the 2-a-day budget right?
 - **Q-6:** How often should the scheduler tick? A 15-minute tick is proposed; the stack may decide.
 - **Q-7:** Are signed webhooks (checklist AR-10) needed for a household app, or deferred with a recorded exception? The checklist marks them Core.
 - **Q-8:** Can the static host and the function host share one origin, so the agent card and the discovery files sit at the app's address? Also: does the default stack need a keep-alive for free-tier pausing? Both are answered at the stack gate.
 - **Q-9:** Are the two negotiating agents the app's own per-member agents, the members' outside assistants, or both? Proposed: both must work, proven with the T-4 scripted clients. Consumer assistants may not speak A2A yet (**unverified**).
-- **Q-10:** Public or private repo, and which license? Not decided; no LICENSE file is included yet.
-- **Q-11:** Should a member's agent be allowed to mark the *partner's* chore done without approval (for example "I did your laundry")? Proposed: approval needed, for safety and consistency with the policy.
+- ~~Q-10~~ **Provisionally answered by D15 and D16:** MIT, and the repo is public.
+- ~~Q-11~~ **Provisionally answered by D17:** an agent marking the partner's chore done needs the partner's agreement.
 - **Q-12:** The partner's name or nickname in the demo data: use "partner" until told otherwise.

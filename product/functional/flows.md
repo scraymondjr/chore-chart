@@ -21,7 +21,7 @@ Use cases: UC-04, UC-05, UC-03. Screens: week-board. Channel: reminder-channel.
 1. On Monday the scheduler creates this week's assignments from the recurring chores, rotating who gets each (the system acts alone).
 2. Each person sees their chores on the board. The evening before a due date, the assignee gets one reminder (the system acts alone, inside the nag budget).
 3. A person does the chore and taps done. The tally updates for both.
-4. If something is still open two days after due, both get one notice with "I'll do it", "skip it" or "start a swap" (a person must decide).
+4. If something is still open two days after due, both get one notice; the assignee can choose "I'll do it", "skip it" or "start a swap", and the partner can offer to take it, which becomes an agreement request to the assignee (a person must decide).
 5. On Sunday the board shows each person's effort points against the agreed split, and the two answer the check-in (a person, outside the app).
 
 ## F-03: An agent marks a chore done
@@ -32,8 +32,8 @@ Use cases: UC-06, UC-07, UC-08. Tools: chart_list_assignments, chart_complete_as
 2. Stephen sees the consent screen naming the assistant, his household and the scopes ("mark my chores done, add chores"), and approves (a person must decide).
 3. Later he says "I did the dishes". The assistant lists his open assignments and marks "Dishes" done (the agent acts alone, within the grant).
 4. The board shows "done by Stephen, recorded by his assistant". He can undo it for 24 hours.
-5. Stephen then says "also mark my partner's laundry done". The tool returns "needs approval" and creates an approval request to the partner (the agent stops here).
-6. The partner approves or denies it in activity-and-approvals (a person must decide). The log shows every step.
+5. Stephen then says "also mark my partner's laundry done". The tool returns "needs approval" and creates an agreement request to the partner (the agent stops here). The same would happen if Stephen did it by hand in the app.
+6. The partner agrees or declines it in activity-and-approvals (a person must decide). The log shows every step.
 
 ## F-04: The agent chore swap
 

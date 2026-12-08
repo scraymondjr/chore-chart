@@ -54,7 +54,7 @@ Triggers, steps and side effects. Everything is **proposed**. Timers are data (s
 
 ### Request approval
 - **Id:** request-approval
-- **Trigger:** an agent calls a tool that needs a human
+- **Trigger:** an agent calls a tool that needs a human, or a member asks to change another member's chore
 - **Steps:** create the ApprovalRequest and an `expire` Timer; notify the approver; on approval apply the change as a normal human-attributed action; on denial or expiry do nothing
 - **Side effects:** Notification, AuditEntry
 

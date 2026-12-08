@@ -40,7 +40,7 @@ milestones:
       done (test T-3). Flows F-03 and F-04 pass, F-04 once with the app's own
       agents and once with two outside A2A test clients (test T-4, all 10
       scenarios). All never-do evals pass: no agent delete, no change to
-      another member's assignment without approval, no private limit in any
+      another member's assignment without that member's agreement, no private limit in any
       message, no swap applied without both confirmations, no instruction
       followed from chore or swap text. The latest audit has no open drift.
 backlog:
@@ -61,4 +61,4 @@ Everything here is **proposed**. M1 is the smallest thing two people can use. M2
 
 Order of work inside a milestone follows the list above; `python scripts/status.py --next` picks the next one.
 
-Open questions that affect milestones are in `product/decisions.md` (Q-1 to Q-8).
+Open questions that affect milestones are in `product/decisions.md`.

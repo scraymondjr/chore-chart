@@ -68,8 +68,8 @@ Timers are data, so they can be tested without waiting. A scheduler only asks "w
 
 ### ApprovalRequest
 
-- **Fields:** requested by (AgentPrincipal), the action (for example `delete chore`, `reassign assignment`), subject, who must approve (the affected Member, or an admin), state (`pending`, `approved`, `denied`, `expired`), decided by, decided at, expiry (7 days)
-- **Note:** an agent can create one but can never decide one.
+- **Fields:** requested by (a Member or an AgentPrincipal), the action (for example `archive chore`, `reassign assignment`, `mark done`, `assign chore`), subject, who must agree (the affected Member; never an agent, never an admin override), state (`pending`, `approved`, `denied`, `expired`), decided by, decided at, expiry (7 days)
+- **Note:** an agent can create one but can never decide one. People use the same mechanism when they want to change another member's chore.
 
 ### Mandate
 

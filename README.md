@@ -54,4 +54,4 @@ The agent-ready checklist comes from the App Factory model (items AR-01 to AR-18
 
 ## This repo is public-safe
 
-No secrets, no private details beyond first names and roles. License: not decided yet (`product/decisions.md`, Q-10).
+No secrets, no private details beyond first names and roles. License: MIT (provisional, see `product/decisions.md` D15). The GitHub repo is public.

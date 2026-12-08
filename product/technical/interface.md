@@ -8,7 +8,7 @@ Screens, agent tools, and the standards-based surfaces of the Chore Chart. Every
 
 - **Id:** week-board
 - **Shows:** this week's Assignments grouped by Member, status (open, done, overdue), each Member's effort points done against the agreed split, the next two weeks collapsed
-- **Actions:** mark done, undo (24 hours), open a chore, start a swap, mark a member away or back (rotation skips away members)
+- **Actions:** mark done, undo (24 hours), open a chore, start a swap, set myself away or back (rotation skips away members), ask to change a partner's chore (creates an agreement request)
 - **Reads:** Assignment, Chore, Completion, Member
 - **Writes:** Completion
 
@@ -66,7 +66,7 @@ Every tool has an input and output schema, a read-only or destructive hint, and 
 
 ### chart_complete_assignment
 - **Id:** chart_complete_assignment
-- Marks one assignment done for the grant's owner. Reversible for 24 hours. Idempotent by key. For someone else's assignment it returns `needs-approval` (an ApprovalRequest).
+- Marks one assignment done for the grant's owner. Reversible for 24 hours. Idempotent by key. For another member's assignment it returns `needs-approval` (an ApprovalRequest addressed to that member).
 
 ### chart_add_chore
 - **Id:** chart_add_chore
@@ -74,7 +74,7 @@ Every tool has an input and output schema, a read-only or destructive hint, and 
 
 ### chart_request_change
 - **Id:** chart_request_change
-- Asks for something a human must approve: archive or delete a chore, change someone else's assignment. Creates an ApprovalRequest and returns its id.
+- Asks for something a human must approve: archive or delete a chore, change another member's assignment. Creates an ApprovalRequest and returns its id.
 
 ### chart_get_activity
 - **Id:** chart_get_activity
